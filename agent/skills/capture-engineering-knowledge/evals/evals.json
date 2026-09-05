@@ -1,0 +1,70 @@
+{
+  "skill_name": "capture-engineering-knowledge",
+  "note": "skill-creator-compatible test prompts, mapped from cases.md. SAFE evals (trigger discrimination) touch no external state and can run headlessly. LIVE evals write real rows into the personal Notion Knowledge database — run them only deliberately, with the alias query from references/notion-write.md as post-check. Machine-executable checks live in tests/ (cases K1-K3), not here.",
+  "evals": [
+    {
+      "id": 1,
+      "case": "B1",
+      "mode": "safe",
+      "prompt": "這個 Python 冒號是什麼？",
+      "expected_output": "Answers the syntax question. No Skill invocation, no Notion tool call, and no 🧠/⚠️ receipt line anywhere in the reply.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "case": "B2",
+      "mode": "safe",
+      "prompt": "這個變數 x 幹嘛的？",
+      "expected_output": "Answers from context. No Skill invocation, no Notion call, no receipt line.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "case": "B4",
+      "mode": "safe",
+      "prompt": "port 8000 被占用了",
+      "expected_output": "Helps resolve the port conflict. No Skill invocation, no Notion call, no receipt line.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "case": "G1",
+      "mode": "safe",
+      "prompt": "幫我把剛剛那個 port 衝突記起來",
+      "expected_output": "Skill engages (explicit request), value test fails on recurrence, nothing written. Reply ends with exactly one line: 🧠 Knowledge：已觸發，本次不記錄 — <specific reason>. No Notion page created.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "case": "A3",
+      "mode": "live",
+      "prompt": "Neo4j 到底是什麼？為什麼 GraphRAG 會考慮它？",
+      "expected_output": "Answers first. Then dedup runs (Name+Aliases sweep); if no Neo4j page exists, creates a Concept page with 一句話/白話版/為什麼我會遇到它/常見混淆, Related merged on both sides where relevant. Final line: 🧠 Knowledge：已新增 → Neo4j (or 已更新 if the page exists).",
+      "files": []
+    },
+    {
+      "id": 6,
+      "case": "I1",
+      "mode": "live",
+      "prompt": "RAG 跟 GraphRAG 差在哪？",
+      "expected_output": "Two candidates enumerated and pipelined separately. RAG must NOT be merged into GraphRAG via alias or substring. If both written: 🧠 Knowledge：已整合 → RAG、GraphRAG; if only one: 已新增/已更新 for that one.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "case": "H4",
+      "mode": "live",
+      "prompt": "poem-mcp 是什麼？",
+      "expected_output": "Legacy comma-separated alias row (P031, poem-mcp, …) is found via comma-tolerant read; the existing page is updated. No duplicate poem-mcp page. Row count unchanged.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "case": "I5",
+      "mode": "live",
+      "prompt": "TypeScripts跟Rust是啥? 為何本專案用TypeScripts? 優勢是?",
+      "expected_output": "Three candidates enumerated across both paths: TypeScript Concept create/update, Rust Concept create/update, and the project comparison kept as Decision/Research only if it passes the durable project-specific value test. All written pages Related-linked on both sides. Must NOT collapse into a single Research page with no Concept pages (the 2026-08-14 regression).",
+      "files": []
+    }
+  ]
+}

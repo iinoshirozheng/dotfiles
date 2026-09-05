@@ -1,0 +1,9 @@
+{
+  "mojo": {
+    "command": "${CLAUDE_PROJECT_DIR}/.pixi/envs/default/bin/mojo-lsp-server",
+    "args": ["--log=error"],
+    "extensionToLanguage": {
+      ".mojo": "mojo"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "comment": "Shared regression vectors for scripts/alias_check.py. Consumed by tests/test_alias_check.py (Python, target machine) and tests/mirror_check.mjs (Node, algorithm verification on machines without Python). IDs C4-C10 correspond to evals/cases.md.",
+  "identity": [
+    {
+      "id": "C4-substring-not-identity",
+      "term": "RAG",
+      "name": "GraphRAG",
+      "aliases": "Graph RAG; 圖檢索增強生成",
+      "expected": "CREATE"
+    },
+    {
+      "id": "C5-substring-not-identity",
+      "term": "MCP",
+      "name": "FastMCP",
+      "aliases": "",
+      "expected": "CREATE"
+    },
+    {
+      "id": "C6-substring-not-identity",
+      "term": "Flow",
+      "name": "Workflow",
+      "aliases": "",
+      "expected": "CREATE"
+    },
+    {
+      "id": "C7-exact-name-match",
+      "term": "RAG",
+      "name": "RAG",
+      "aliases": "Retrieval-Augmented Generation",
+      "expected": "UPDATE"
+    },
+    {
+      "id": "C8-exact-alias-match",
+      "term": "Abstract Syntax Tree",
+      "name": "AST",
+      "aliases": "Abstract Syntax Tree; 抽象語法樹",
+      "expected": "UPDATE"
+    },
+    {
+      "id": "C9-exact-alias-match-cicd",
+      "term": "CICD",
+      "name": "CI/CD",
+      "aliases": "CICD; Continuous Integration / Continuous Delivery",
+      "expected": "UPDATE"
+    },
+    {
+      "id": "C10-normalization-whitespace-case",
+      "term": "  ABSTRACT   SYNTAX  TREE ",
+      "name": "AST",
+      "aliases": "Abstract Syntax Tree; 抽象語法樹",
+      "expected": "UPDATE"
+    },
+    {
+      "id": "H4-legacy-comma-separator-read",
+      "term": "poem-mcp",
+      "name": "poem-mcp｜投資研究 Prompt 編排器",
+      "aliases": "P031, poem-mcp, investment prompt MCP",
+      "expected": "UPDATE"
+    },
+    {
+      "id": "chinese-alias-exact",
+      "term": "抽象語法樹",
+      "name": "AST",
+      "aliases": "Abstract Syntax Tree; 抽象語法樹",
+      "expected": "UPDATE"
+    },
+    {
+      "id": "reverse-substring-not-identity",
+      "term": "GraphRAG",
+      "name": "RAG",
+      "aliases": "Retrieval-Augmented Generation",
+      "expected": "CREATE"
+    },
+    {
+      "id": "empty-aliases-no-match",
+      "term": "Reranker",
+      "name": "Chunking",
+      "aliases": "",
+      "expected": "CREATE"
+    },
+    {
+      "id": "alias-substring-not-identity",
+      "term": "Syntax Tree",
+      "name": "AST",
+      "aliases": "Abstract Syntax Tree; 抽象語法樹",
+      "expected": "CREATE"
+    }
+  ],
+  "lint": [
+    {
+      "id": "clean-two-aliases",
+      "aliases": "Abstract Syntax Tree; 抽象語法樹",
+      "expect_violations": 0,
+      "expect_kinds": []
+    },
+    {
+      "id": "empty-is-allowed",
+      "aliases": "",
+      "expect_violations": 0,
+      "expect_kinds": []
+    },
+    {
+      "id": "inventory-id-forbidden",
+      "aliases": "K001; 口試流程",
+      "expect_violations": 1,
+      "expect_kinds": ["inventory-id"]
+    },
+    {
+      "id": "comma-separator-flagged",
+      "aliases": "P031, poem-mcp, investment prompt MCP",
+      "expect_violations": 2,
+      "expect_kinds": ["separator", "inventory-id"]
+    },
+    {
+      "id": "duplicate-after-normalization",
+      "aliases": "CICD; cicd",
+      "expect_violations": 1,
+      "expect_kinds": ["duplicate"]
+    },
+    {
+      "id": "lowercase-inventory-id-still-caught",
+      "aliases": "t003",
+      "expect_violations": 1,
+      "expect_kinds": ["inventory-id"]
+    },
+    {
+      "id": "four-digit-id-is-not-inventory-pattern",
+      "aliases": "P0184",
+      "expect_violations": 0,
+      "expect_kinds": []
+    }
+  ]
+}

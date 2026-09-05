@@ -27,6 +27,7 @@
 - `bootstrap.sh`: 首次安裝入口。
 - `Brewfile`: macOS 套件清單 (包含 Cask & Fonts)。
 - `stow/`: 設定檔來源 (Zsh, Git, Neovim, Starship...)。
+- `agent/`: 全域 Agent skills 與 commands 的唯一來源。
 - `os/`: OS 專屬設定腳本。
 - `agent/skills/`: AI Agent skills 與其參考資料。
 
@@ -51,6 +52,16 @@ make
 | `dotfile link` | 重新連結設定檔 (使用 Stow) |
 | `dotfile update` | 安全更新專案 (Git Pull + Re-stow) |
 | `dotfile test` | 執行測試 |
+
+### Agent skills 與 commands
+
+`~/.agents/skills` 由 Stow 連結至 `agent/skills`。因此執行全域安裝時，技能會直接寫入 dotfiles：
+
+```bash
+npx skills add <owner>/<repo> -g -y
+```
+
+Agent commands 也集中在 `agent/commands`，執行 `dotfile link` 後會連結至各 Agent 的命令目錄。
 
 ### Neovim
 

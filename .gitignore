@@ -27,4 +27,6 @@ stow/*/.DS_Store
 *.bak
 *.swp
 *~
+__pycache__/
+*.py[cod]
 secrets/.gitconfig.local

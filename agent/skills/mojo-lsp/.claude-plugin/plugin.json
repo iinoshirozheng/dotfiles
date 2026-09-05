@@ -1,0 +1,8 @@
+{
+  "name": "mojo-lsp",
+  "description": "Mojo language server (mojo-lsp-server) for code intelligence — go-to-definition, references, hover, symbols",
+  "version": "1.0.0",
+  "author": {
+    "name": "Ray"
+  }
+}
